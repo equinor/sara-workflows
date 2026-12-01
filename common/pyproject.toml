@@ -1,0 +1,43 @@
+[build-system]
+requires = ["setuptools>=64.0", "setuptools_scm>=8"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "sara-workflows"
+description = "Shared helpers for SARA analysis workflows"
+requires-python = ">=3.14"
+dependencies = []
+dynamic = ["version"]
+
+[project.optional-dependencies]
+dev = [
+  "black>=26.3.1",
+  "isort>=7.0.0",
+  "mypy>=1.13",
+  "pytest>=8.3",
+]
+
+[tool.setuptools.packages.find]
+include = ["sara_workflows*"]
+
+[tool.setuptools.package-data]
+sara_workflows = ["py.typed"]
+
+[tool.setuptools_scm]
+root = ".."
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.black]
+target-version = ["py314"]
+
+[tool.isort]
+include_trailing_comma = true
+line_length = 88
+multi_line_output = 3
+use_parentheses = true
+
+[tool.mypy]
+strict = true
+files = ["sara_workflows", "tests"]
