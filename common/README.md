@@ -46,6 +46,32 @@ extras = parse_extras(value, MyExtras)
 
 `single_image_analyzer` rejects anything but exactly one input location.
 
+### `blob_io`
+
+`build_blob_service_client(storage_account, connection_string)` uses the
+connection string when set and otherwise `DefaultAzureCredential` against the
+account. `download_blob_to_bytes`/`upload_bytes_to_blob` and
+`download_blob_to_file`/`upload_file_to_blob` read and write a
+`BlobStorageLocation` in memory or through a local file; uploads overwrite.
+`validate_storage_account` raises `ValueError` when a location's storage account
+is not the one the workflow is configured for, and `validate_locations` checks
+every input against the source account and every output against the
+destination account. `resolve_expected_account` takes the configured account,
+or the `AccountName` from the connection string. Install the `blob` extra.
+
+### `image_blob_io`
+
+`download_blob_to_image` returns a blob decoded as a numpy array and
+`upload_image_to_blob` stores an array as a JPEG, dropping any alpha channel.
+The workflow must also depend on `numpy` and `pillow`.
+
+### `WorkflowSettings`
+
+A `pydantic-settings` base class with the source and destination storage
+accounts and connection strings, `OTEL_SERVICE_NAME` and
+`OTEL_EXPORTER_OTLP_ENDPOINT`. Subclass it to add workflow-specific settings or
+to override the service name default.
+
 ### `setup_logger` and `setup_open_telemetry`
 
 `setup_logger()` configures console logging at INFO and the Azure SDK at

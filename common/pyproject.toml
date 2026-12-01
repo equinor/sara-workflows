@@ -11,6 +11,7 @@ license = "MIT"
 requires-python = ">=3.14"
 dependencies = [
   "pydantic",
+  "pydantic-settings",
 ]
 dynamic = ["version"]
 
@@ -18,13 +19,22 @@ dynamic = ["version"]
 repository = "https://github.com/equinor/sara-workflows.git"
 
 [project.optional-dependencies]
+blob = [
+  "azure-identity",
+  "azure-storage-blob",
+]
+image = [
+  "sara-workflows[blob]",
+  "numpy",
+  "pillow",
+]
 telemetry = [
   "opentelemetry-api",
   "opentelemetry-sdk",
   "opentelemetry-exporter-otlp-proto-http",
 ]
 dev = [
-  "sara-workflows[telemetry]",
+  "sara-workflows[image,telemetry]",
   "black>=26.3.1",
   "isort>=7.0.0",
   "mypy>=1.13",
