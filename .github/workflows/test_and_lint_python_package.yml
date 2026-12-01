@@ -23,4 +23,3 @@ jobs:
       run-mypy: true
       run-ruff: false
       run-isort: true
-      run-tests: false
