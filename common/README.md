@@ -19,6 +19,45 @@ build needs `git` to install it.
 
 ## Helpers
 
+### `run_workflow`
+
+The entrypoint for a workflow. It parses the SARA arguments with argparse,
+sets up logging and OpenTelemetry, runs the handler inside a `cli.run` span
+and writes the mapping the handler returns with `write_result`
+(`--result-output-file`). Install the `telemetry`
+extra.
+
+```python
+from sara_workflows.workflow import WorkflowArguments, run_workflow
+
+
+def handle(arguments: WorkflowArguments[MyExtras]) -> dict[str, object]:
+    ...
+    return {"outputBlobStorageLocation": arguments.output_location}
+
+
+if __name__ == "__main__":
+    run_workflow(
+        handle,
+        description="My analyzer",
+        settings=settings,
+        extras_model=MyExtras,
+        single_image_analyzer="my-analyzer",
+    )
+```
+
+Set workflow-specific span attributes from the handler with
+`trace.get_current_span().set_attributes(...)`.
+
+When the run fails, `run_workflow` writes the reason to `/dev/termination-log`.
+Kubernetes copies that file into the container's termination message, Argo
+appends it to the step's message, and SARA shows it on the failed workflow
+instead of only `Error (exit code 1)`. Invalid input from SARA is written as
+`Invalid input: <message>` and exits with code 2, so a retry strategy can skip
+it. This includes missing or unknown command-line options. Any other exception
+is written as `ExceptionType: message` and re-raised. Outside Kubernetes the
+file does not exist and nothing is written.
+
 ### `BlobStorageLocation`
 
 The blob reference SARA passes to a workflow, parsed from `storageAccount`,
