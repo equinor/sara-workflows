@@ -9,7 +9,9 @@ description = "Shared helpers for SARA analysis workflows"
 readme = "README.md"
 license = "MIT"
 requires-python = ">=3.14"
-dependencies = []
+dependencies = [
+  "pydantic",
+]
 dynamic = ["version"]
 
 [project.urls]
