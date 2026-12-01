@@ -7,7 +7,7 @@ Each top-level folder is an independent Python project with its own
 
 | Folder | Contents |
 |---|---|
-| [`common/`](common/README.md) | Shared helpers used by every workflow. |
+| [`common/`](common/README.md) | Shared helpers used by every workflow, such as `report_failure`. |
 
 ## Releasing `common`
 
