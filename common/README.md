@@ -46,6 +46,12 @@ extras = parse_extras(value, MyExtras)
 
 `single_image_analyzer` rejects anything but exactly one input location.
 
+### `setup_logger` and `setup_open_telemetry`
+
+`setup_logger()` configures console logging at INFO and the Azure SDK at
+WARNING. `setup_open_telemetry(service_name, endpoint)` exports logs and traces
+over OTLP/HTTP, so the endpoint is the collector's HTTP port (4318).
+
 ## Development
 
 ```bash
