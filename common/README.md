@@ -19,6 +19,28 @@ build needs `git` to install it.
 
 ## Helpers
 
+### `report_failure`
+
+Wrap a workflow's entrypoint so an escaping exception is written to
+`/dev/termination-log` as `ExceptionType: message` before it is re-raised:
+
+```python
+from sara_workflows import report_failure
+
+if __name__ == "__main__":
+    with report_failure():
+        app()
+```
+
+Kubernetes copies that file into the container's termination message, Argo
+appends it to the step's message, and SARA shows it on the failed workflow
+instead of only `Error (exit code 1)`. Outside Kubernetes the file does not
+exist and nothing is written.
+
+Exceptions raised before the wrapper is entered, such as settings or telemetry
+set up at import time, are not reported. Neither are missing or unknown
+command-line options, which exit with code 2 instead of raising.
+
 ### `BlobStorageLocation`
 
 The blob reference SARA passes to a workflow, parsed from `storageAccount`,
@@ -27,7 +49,7 @@ The blob reference SARA passes to a workflow, parsed from `storageAccount`,
 ### `cli_inputs`
 
 Parsers for the JSON arguments SARA passes to every workflow. Invalid input
-raises `ValueError`.
+raises `ValueError`, so `report_failure` reports it.
 
 ```python
 from sara_workflows.blob_storage_location import BlobStorageLocation
