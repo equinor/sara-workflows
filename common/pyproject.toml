@@ -1,13 +1,19 @@
 [build-system]
-requires = ["setuptools>=64.0", "setuptools_scm>=8"]
+requires = ["setuptools>=77.0", "setuptools_scm>=8"]
 build-backend = "setuptools.build_meta"
 
 [project]
 name = "sara-workflows"
+authors = [{ name = "Equinor ASA", email = "fg_robots_dev@equinor.com" }]
 description = "Shared helpers for SARA analysis workflows"
+readme = "README.md"
+license = "MIT"
 requires-python = ">=3.14"
 dependencies = []
 dynamic = ["version"]
+
+[project.urls]
+repository = "https://github.com/equinor/sara-workflows.git"
 
 [project.optional-dependencies]
 dev = [

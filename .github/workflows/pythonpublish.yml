@@ -1,0 +1,16 @@
+name: Upload Python Package
+
+permissions:
+  contents: read
+
+on:
+  release:
+    types: [created]
+
+jobs:
+  publish:
+    uses: equinor/armada/.github/workflows/publish_python_package.yml@main
+    with:
+      project-path: common
+    secrets:
+      PYPI_TOKEN: ${{ secrets.PYPI_TOKEN }}
