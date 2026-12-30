@@ -2,7 +2,7 @@ import json
 from pathlib import Path
 
 import pytest
-from opentelemetry.sdk._logs import LoggerProvider
+from opentelemetry.sdk.logs import LoggerProvider
 from opentelemetry.sdk.trace import TracerProvider
 from pydantic import BaseModel, Field
 

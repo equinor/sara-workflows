@@ -30,8 +30,9 @@ image = [
 ]
 telemetry = [
   "opentelemetry-api",
-  "opentelemetry-sdk",
+  "opentelemetry-sdk>=1.46.0",
   "opentelemetry-exporter-otlp-proto-http",
+  "opentelemetry-instrumentation-logging>=0.67b0",
 ]
 dev = [
   "sara-workflows[image,telemetry]",
